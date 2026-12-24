@@ -3,8 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Methodology · OpenScores</title>
+  <title>Methodology: how White Scores are computed · OpenScores</title>
+  <meta name="description" content="The formulas, weights, benchmarks, selection rules and known limitations behind every White Score: maturity, health, popularity, sustainability and risk for open source AI projects.">
+  <link rel="canonical" href="https://openscores.io/methodology.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenScores">
+  <meta property="og:title" content="Methodology: how White Scores are computed · OpenScores">
+  <meta property="og:description" content="The formulas, weights, benchmarks, selection rules and known limitations behind every White Score: maturity, health, popularity, sustainability and risk for open source AI projects.">
+  <meta property="og:url" content="https://openscores.io/methodology.html">
+  <meta property="og:image" content="https://openscores.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenScores: White Scores for open source AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Methodology: how White Scores are computed · OpenScores">
+  <meta name="twitter:description" content="The formulas, weights, benchmarks, selection rules and known limitations behind every White Score: maturity, health, popularity, sustainability and risk for open source AI projects.">
+  <meta name="twitter:image" content="https://openscores.io/og.png">
+  <meta name="theme-color" content="#2a78d6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" type="text/markdown" href="agents.md" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="api/index.json" title="Project index">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How White Scores are computed","url":"https://openscores.io/methodology.html","description":"The formulas, weights, benchmarks, selection rules and known limitations behind every White Score: maturity, health, popularity, sustainability and risk for open source AI projects.","author":{"@type":"Organization","name":"Open Intelligence Foundation","url":"https://openintelligence.foundation"},"publisher":{"@type":"Organization","name":"Open Intelligence Foundation","url":"https://openintelligence.foundation"},"isPartOf":{"@type":"WebSite","name":"OpenScores","url":"https://openscores.io/"}}</script>
 </head>
 <body>
   <div class="wrap">
@@ -17,6 +40,7 @@
         <a href="./">Leaderboard</a>
         <a href="catalog.html">Catalog</a>
         <a href="methodology.html" class="active">Methodology</a>
+        <a href="agents.html">API &amp; agents</a>
         <a href="data/leaderboard.json" download>Data (JSON)</a>
       </nav>
     </header>
@@ -169,5 +193,6 @@ LOAD  = 100 × e^(−(issues + PRs opened in 90 days) / (60 × active maintainer
   });
 })();
 </script>
+<script src="agent-tools.js" defer></script>
 </body>
 </html>

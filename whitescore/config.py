@@ -179,6 +179,11 @@ LICENSE_OVERRIDES = {
 DATA_LICENSE = "CC-BY-4.0"
 DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 DATA_ATTRIBUTION = "OpenScores by the Open Intelligence Foundation (openscores.io)"
+
+# Where the site is served and where its source lives: used for canonical
+# links, the sitemap and the links inside the JSON API.
+SITE_URL = os.environ.get("SITE_URL", "https://openscores.io").rstrip("/")
+REPO_URL = "https://github.com/Open-Intelligence-Foundation/OpenScores"
 MAX_COMMIT_PAGES = env_int("MAX_COMMIT_PAGES", 5)  # 100 commits per page
 WORKERS = env_int("WORKERS", 6)                 # concurrent repositories; well under GitHub's 100-concurrent-request limit
 HISTORY_MAX_POINTS = env_int("HISTORY_MAX_POINTS", 120)  # ~4 months of daily points per project

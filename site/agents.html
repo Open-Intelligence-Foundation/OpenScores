@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API and AI agents · OpenScores</title>
+  <meta name="description" content="How to read OpenScores from code or an AI agent: a free static JSON API for White Scores of open source AI projects, per-project endpoints, in-page tools, and the rules for using the data.">
+  <link rel="canonical" href="https://openscores.io/agents.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenScores">
+  <meta property="og:title" content="API and AI agents · OpenScores">
+  <meta property="og:description" content="A free static JSON API for White Scores of open source AI projects, with instructions for AI agents.">
+  <meta property="og:url" content="https://openscores.io/agents.html">
+  <meta property="og:image" content="https://openscores.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="API and AI agents · OpenScores">
+  <meta name="twitter:description" content="A free static JSON API for White Scores of open source AI projects, with instructions for AI agents.">
+  <meta name="twitter:image" content="https://openscores.io/og.png">
+  <meta name="theme-color" content="#2a78d6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" type="text/markdown" href="agents.md" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="api/index.json" title="Project index">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebAPI","name":"OpenScores static data API","description":"Read-only JSON files with White Scores for open source AI projects on GitHub, regenerated about every four hours.","url":"https://openscores.io/agents.html","documentation":"https://openscores.io/agents.md","termsOfService":"https://creativecommons.org/licenses/by/4.0/","provider":{"@type":"Organization","name":"Open Intelligence Foundation","url":"https://openintelligence.foundation"}}</script>
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">W</div>
+        <div><p class="site-name"><a href="./">OpenScores</a></p><p>White Score leaderboard for open source AI projects on GitHub · run by the <a href="https://openintelligence.foundation" target="_blank" rel="noopener">Open Intelligence Foundation</a></p></div>
+      </div>
+      <nav class="nav">
+        <a href="./">Leaderboard</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="agents.html" class="active">API &amp; agents</a>
+      </nav>
+    </header>
+
+    <article class="prose">
+      <h1>API and AI agents</h1>
+      <p>Everything on OpenScores is available as static JSON, free, without a key, under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>. This page is for people wiring OpenScores into code or pointing an AI agent at it. Agents should read the plain-text version, <a href="agents.md">agents.md</a>, which carries the same instructions.</p>
+
+      <h2>Files for agents and crawlers</h2>
+      <table>
+        <thead><tr><th>File</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td><a href="agents.md"><code>/agents.md</code></a></td><td>Instructions for AI agents: what the scores mean, every endpoint, the in-page tools and the rules for using the data.</td></tr>
+          <tr><td><a href="llms.txt"><code>/llms.txt</code></a></td><td>A short index of the site for language models.</td></tr>
+          <tr><td><a href="api/openapi.json"><code>/api/openapi.json</code></a></td><td>An OpenAPI 3.1 description of the endpoints and their schemas.</td></tr>
+          <tr><td><a href="sitemap.xml"><code>/sitemap.xml</code></a></td><td>Every page, including one per project.</td></tr>
+          <tr><td><a href="robots.txt"><code>/robots.txt</code></a></td><td>Crawling is open to search engines and AI crawlers.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Endpoints</h2>
+      <p>All are <code>GET</code>, return JSON, take no parameters and allow cross-origin requests. They are regenerated about every four hours; every file carries a <code>generated_at</code> time.</p>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Returns</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td><a href="api/index.json"><code>/api/index.json</code></a></td><td>Every project, compact: rank, the six scores, stars, category, language, licence and links. Start here.</td><td>about 1.3 MB</td></tr>
+          <tr><td><code>/api/projects/{owner}/{name}.json</code></td><td>One project in full: scores, score components, raw metrics and daily score history. Lower-case path, for example <a href="api/projects/vllm-project/vllm.json"><code>/api/projects/vllm-project/vllm.json</code></a>.</td><td>about 15 KB</td></tr>
+          <tr><td><a href="data/leaderboard.json"><code>/data/leaderboard.json</code></a></td><td>Every project in full.</td><td>about 7 MB</td></tr>
+          <tr><td><a href="data/history.json"><code>/data/history.json</code></a></td><td>Daily score history for every project.</td><td>about 9 MB</td></tr>
+          <tr><td><a href="data/terms.json"><code>/data/terms.json</code></a></td><td>The selection rules: topics, keywords, thresholds, accepted licences, exclusions.</td><td>a few KB</td></tr>
+          <tr><td><a href="data/catalog.json"><code>/data/catalog.json</code></a></td><td>About 31,000 AI repositories found by the weekly sweep, categorised but not scored.</td><td>about 18 MB</td></tr>
+        </tbody>
+      </table>
+      <pre class="code"><code>curl -s https://openscores.io/api/projects/vllm-project/vllm.json</code></pre>
+
+      <h2>Pages</h2>
+      <ul>
+        <li><code>/#owner/name</code> opens a project's panel on the interactive leaderboard, in GitHub casing.</li>
+        <li><code>/projects/{owner}/{name}/</code> is a static page for one project that needs no JavaScript, in lower case. <a href="projects/">All projects</a> lists them.</li>
+      </ul>
+
+      <h2>Tools inside the page</h2>
+      <p>Every page loads <a href="agent-tools.js"><code>agent-tools.js</code></a>, so an agent working in a browser can query the data instead of scraping the table. It defines <code>window.OpenScores</code>:</p>
+      <pre class="code"><code>await OpenScores.search({ query: "vector database", min_overall: 70, sort: "health", limit: 5 });
+await OpenScores.project("vllm-project/vllm");
+await OpenScores.categories();
+await OpenScores.open("vllm-project/vllm");   // shows the project's panel</code></pre>
+      <p>Where the browser supports <a href="https://developer.chrome.com/docs/ai/webmcp" target="_blank" rel="noopener">WebMCP</a>, the same operations are registered as tools: <code>openscores_search_projects</code>, <code>openscores_get_project</code>, <code>openscores_list_categories</code> and <code>openscores_open_project</code>.</p>
+
+      <h2>Using the data</h2>
+      <ul>
+        <li><strong>State the date.</strong> Scores change; quote <code>generated_at</code> with any score.</li>
+        <li><strong>Mind the direction.</strong> Scores run from 0 to 100. Higher is better for all of them except risk, where lower is better.</li>
+        <li><strong>Attribute.</strong> Credit “OpenScores by the Open Intelligence Foundation (openscores.io)”.</li>
+        <li><strong>Do not overstate.</strong> A White Score is computed from public GitHub activity. It is not an endorsement, a security audit or a licence opinion.</li>
+        <li><strong>Respect estimates.</strong> Metric keys ending in <code>_estimated</code> mark extrapolated figures.</li>
+        <li><strong>Absence is not a verdict.</strong> A project that is missing was not selected, not scored badly. The <a href="methodology.html">methodology</a> lists the selection rules.</li>
+        <li><strong>Disputes.</strong> A wrong score, category or listing goes to the <a href="https://github.com/Open-Intelligence-Foundation/OpenScores/issues/new?template=score-dispute.yml" target="_blank" rel="noopener">dispute form</a>.</li>
+      </ul>
+    </article>
+
+    <p class="foot">Data <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a> · <a href="methodology.html">How scores are computed</a> · <a href="https://github.com/Open-Intelligence-Foundation/OpenScores" target="_blank" rel="noopener">Source</a> · OpenScores is run by the <a href="https://openintelligence.foundation" target="_blank" rel="noopener">Open Intelligence Foundation</a></p>
+  </div>
+  <script src="agent-tools.js" defer></script>
+</body>
+</html>

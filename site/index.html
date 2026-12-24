@@ -5,8 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenScores · White Score leaderboard for open source AI</title>
   <meta name="description" content="A continuously refreshed leaderboard of open source AI projects on GitHub, ranked by their White Scores: maturity, health, popularity, sustainability and risk. Run by the Open Intelligence Foundation.">
+  <link rel="canonical" href="https://openscores.io/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenScores">
+  <meta property="og:title" content="OpenScores · White Score leaderboard for open source AI">
+  <meta property="og:description" content="A continuously refreshed leaderboard of open source AI projects on GitHub, ranked by their White Scores: maturity, health, popularity, sustainability and risk. Run by the Open Intelligence Foundation.">
+  <meta property="og:url" content="https://openscores.io/">
+  <meta property="og:image" content="https://openscores.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenScores: White Scores for open source AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenScores · White Score leaderboard for open source AI">
+  <meta name="twitter:description" content="A continuously refreshed leaderboard of open source AI projects on GitHub, ranked by their White Scores: maturity, health, popularity, sustainability and risk. Run by the Open Intelligence Foundation.">
+  <meta name="twitter:image" content="https://openscores.io/og.png">
+  <meta name="theme-color" content="#2a78d6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" type="text/markdown" href="agents.md" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="api/index.json" title="Project index">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232a78d6'/><text x='16' y='22' font-size='16' font-family='system-ui' font-weight='700' text-anchor='middle' fill='white'>W</text></svg>">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://openscores.io/#site","name":"OpenScores","alternateName":"White Score leaderboard","url":"https://openscores.io/","description":"A continuously refreshed leaderboard of open source AI projects on GitHub, ranked by their White Scores.","inLanguage":"en","publisher":{"@id":"https://openintelligence.foundation/#org"}},{"@type":"Organization","@id":"https://openintelligence.foundation/#org","name":"Open Intelligence Foundation","url":"https://openintelligence.foundation"},{"@type":"Dataset","@id":"https://openscores.io/#dataset","name":"OpenScores White Scores for open source AI projects","description":"White Scores (overall, maturity, health, popularity, sustainability and risk, each 0 to 100) for about 2,000 open source AI projects on GitHub, with the raw GitHub metrics behind them and a daily score history. Regenerated about every four hours.","url":"https://openscores.io/","keywords":["open source AI","GitHub","project health","software sustainability","White Score","leaderboard"],"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@id":"https://openintelligence.foundation/#org"},"measurementTechnique":"https://openscores.io/methodology.html","distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://openscores.io/api/index.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://openscores.io/data/leaderboard.json"}]}]}</script>
 </head>
 <body>
   <div class="wrap">
@@ -22,12 +43,14 @@
         <a href="./" class="active">Leaderboard</a>
         <a href="catalog.html">Catalog</a>
         <a href="methodology.html">Methodology</a>
+        <a href="agents.html">API &amp; agents</a>
         <a href="data/leaderboard.json" download>Data (JSON)</a>
         <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
       </nav>
     </header>
 
     <div id="banner" class="banner" hidden></div>
+    <noscript><p class="banner">The interactive leaderboard needs JavaScript. Without it, browse <a href="projects/">every project as a plain list</a>, read <a href="methodology.html">how the scores are computed</a>, or use the <a href="agents.html">JSON API</a>.</p></noscript>
 
     <section class="tiles" id="tiles" aria-label="Summary"></section>
 
@@ -102,5 +125,6 @@
   <aside class="drawer" id="drawer" aria-label="Project details" aria-hidden="true"></aside>
 
   <script src="app.js"></script>
+  <script src="agent-tools.js" defer></script>
 </body>
 </html>

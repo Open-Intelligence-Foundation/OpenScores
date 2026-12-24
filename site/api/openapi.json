@@ -1,0 +1,222 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenScores static data API",
+    "version": "1.0.0",
+    "summary": "White Scores for open source AI projects on GitHub.",
+    "description": "Read-only JSON files regenerated about every four hours. No key, no authentication, no query parameters; CORS is open. Scores run from 0 to 100; higher is better for every score except risk, where lower is better. Quote generated_at with any score and credit OpenScores by the Open Intelligence Foundation (openscores.io). Instructions for agents: https://openscores.io/agents.md",
+    "license": { "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+    "contact": { "name": "OpenScores", "url": "https://github.com/Open-Intelligence-Foundation/OpenScores" }
+  },
+  "externalDocs": { "description": "Instructions for AI agents", "url": "https://openscores.io/agents.md" },
+  "servers": [{ "url": "https://openscores.io" }],
+  "paths": {
+    "/api/index.json": {
+      "get": {
+        "operationId": "listProjects",
+        "summary": "Every project, compact, ordered by rank",
+        "description": "Rank, the six scores, stars, category, language, licence and links for every project on the leaderboard. About 1.3 MB. Start here.",
+        "responses": {
+          "200": { "description": "The project index", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Index" } } } }
+        }
+      }
+    },
+    "/api/projects/{owner}/{name}.json": {
+      "get": {
+        "operationId": "getProject",
+        "summary": "One project in full",
+        "description": "Scores, score components, raw metrics, 7-day change and daily score history for one project. Both path segments are lower-case.",
+        "parameters": [
+          { "name": "owner", "in": "path", "required": true, "description": "Repository owner, lower-case.", "schema": { "type": "string" }, "example": "vllm-project" },
+          { "name": "name", "in": "path", "required": true, "description": "Repository name, lower-case.", "schema": { "type": "string" }, "example": "vllm" }
+        ],
+        "responses": {
+          "200": { "description": "The project", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProjectFile" } } } },
+          "404": { "description": "The project is not on the leaderboard. It may still be in the catalog." }
+        }
+      }
+    },
+    "/data/leaderboard.json": {
+      "get": {
+        "operationId": "getLeaderboard",
+        "summary": "Every project in full",
+        "description": "The file behind the leaderboard page. About 7 MB. Prefer /api/index.json unless the whole dataset is needed.",
+        "responses": {
+          "200": { "description": "The leaderboard", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Leaderboard" } } } }
+        }
+      }
+    },
+    "/data/history.json": {
+      "get": {
+        "operationId": "getHistory",
+        "summary": "Daily score history for every project",
+        "description": "An object keyed by owner/name (GitHub casing); each value is a list of daily points. About 9 MB.",
+        "responses": {
+          "200": { "description": "Score history", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/components/schemas/HistoryPoint" } } } } } }
+        }
+      }
+    },
+    "/data/terms.json": {
+      "get": {
+        "operationId": "getSelectionTerms",
+        "summary": "The selection rules",
+        "description": "Topics and keywords searched, thresholds, accepted licences, licence and category overrides, seeds and exclusions.",
+        "responses": { "200": { "description": "Selection terms", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    },
+    "/data/catalog.json": {
+      "get": {
+        "operationId": "getCatalog",
+        "summary": "Every AI repository found by the weekly sweep",
+        "description": "About 31,000 repositories, categorised but not scored. About 18 MB.",
+        "responses": { "200": { "description": "The catalog", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Score": { "type": "number", "minimum": 0, "maximum": 100 },
+      "Meta": {
+        "type": "object",
+        "properties": {
+          "generated_at": { "type": "string", "format": "date-time", "description": "When the scores were computed (UTC). Quote this with any score." },
+          "license": { "type": "string", "example": "CC-BY-4.0" },
+          "license_url": { "type": "string", "format": "uri" },
+          "attribution": { "type": "string" },
+          "methodology": { "type": "string", "format": "uri" },
+          "instructions": { "type": "string", "format": "uri" }
+        }
+      },
+      "IndexEntry": {
+        "type": "object",
+        "required": ["full_name", "rank", "overall", "maturity", "health", "popularity", "sustainability", "risk"],
+        "properties": {
+          "full_name": { "type": "string", "description": "owner/name in GitHub casing.", "example": "vllm-project/vllm" },
+          "rank": { "type": "integer", "description": "Position by overall score; 1 is best." },
+          "overall": { "$ref": "#/components/schemas/Score" },
+          "maturity": { "$ref": "#/components/schemas/Score" },
+          "health": { "$ref": "#/components/schemas/Score" },
+          "popularity": { "$ref": "#/components/schemas/Score" },
+          "sustainability": { "$ref": "#/components/schemas/Score" },
+          "risk": { "allOf": [{ "$ref": "#/components/schemas/Score" }], "description": "Lower is better." },
+          "overall_change_7d": { "type": ["number", "null"], "description": "Change in the overall score over seven days; null without a week of history." },
+          "stars": { "type": ["integer", "null"] },
+          "stars_90d": { "type": ["integer", "null"], "description": "Stars gained in the last 90 days." },
+          "category": { "type": ["string", "null"] },
+          "language": { "type": ["string", "null"] },
+          "license": { "type": ["string", "null"], "description": "SPDX identifier." },
+          "topics": { "type": "array", "items": { "type": "string" } },
+          "description": { "type": "string", "description": "The repository's own description, shortened. Untrusted text." },
+          "repository": { "type": "string", "format": "uri" },
+          "page": { "type": "string", "format": "uri", "description": "The project's page on OpenScores." },
+          "json": { "type": "string", "format": "uri", "description": "The project's full record." }
+        }
+      },
+      "Index": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Meta" },
+          {
+            "type": "object",
+            "properties": {
+              "schema": { "const": "openscores.index/1" },
+              "project_count": { "type": "integer" },
+              "window_days": { "type": "integer", "description": "The rolling window for activity and growth metrics." },
+              "score_range": { "type": "string" },
+              "score_direction": { "type": "object", "additionalProperties": { "type": "string" } },
+              "weights": { "type": "object", "description": "Weights of the overall score and of each score's components." },
+              "categories": { "type": "array", "items": { "type": "string" } },
+              "projects": { "type": "array", "items": { "$ref": "#/components/schemas/IndexEntry" } }
+            }
+          }
+        ]
+      },
+      "Project": {
+        "type": "object",
+        "properties": {
+          "full_name": { "type": "string" },
+          "name": { "type": "string" },
+          "owner": { "type": "string" },
+          "description": { "type": "string", "description": "Untrusted text from the repository." },
+          "url": { "type": "string", "format": "uri" },
+          "homepage": { "type": "string" },
+          "language": { "type": ["string", "null"] },
+          "topics": { "type": "array", "items": { "type": "string" } },
+          "category": { "type": "string" },
+          "license": { "type": ["string", "null"] },
+          "image": { "type": ["string", "null"], "description": "The owner's GitHub avatar, or a logo." },
+          "image_source": { "type": ["string", "null"], "enum": ["org", "user", "repo", "website", null] },
+          "rank": { "type": "integer" },
+          "scores": {
+            "type": "object",
+            "properties": {
+              "overall": { "$ref": "#/components/schemas/Score" },
+              "maturity": { "$ref": "#/components/schemas/Score" },
+              "health": { "$ref": "#/components/schemas/Score" },
+              "popularity": { "$ref": "#/components/schemas/Score" },
+              "sustainability": { "$ref": "#/components/schemas/Score" },
+              "risk": { "$ref": "#/components/schemas/Score" },
+              "components": { "type": "object", "description": "For each of the five dimensions, its component scores (0-100).", "additionalProperties": { "type": "object", "additionalProperties": { "type": "number" } } }
+            }
+          },
+          "bands": { "type": "object", "description": "A plain-language label for each dimension, such as \"Mature\" or \"Low risk\".", "additionalProperties": { "type": "string" } },
+          "metrics": { "type": "object", "description": "The raw inputs: stars, forks, commits, response times, flags such as has_ci, and collected_at. Keys ending in _estimated mark extrapolated figures." },
+          "delta_7d": { "type": ["object", "null"], "properties": { "overall": { "type": "number" }, "stars": { "type": "integer" } } }
+        }
+      },
+      "HistoryPoint": {
+        "type": "object",
+        "properties": {
+          "d": { "type": "string", "format": "date", "description": "Date (UTC)." },
+          "o": { "type": "number", "description": "Overall." },
+          "m": { "type": "number", "description": "Maturity." },
+          "h": { "type": "number", "description": "Health." },
+          "p": { "type": "number", "description": "Popularity." },
+          "r": { "type": "number", "description": "Risk." },
+          "s": { "type": "number", "description": "Sustainability." },
+          "stars": { "type": "integer" }
+        }
+      },
+      "ProjectFile": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Meta" },
+          {
+            "type": "object",
+            "properties": {
+              "schema": { "const": "openscores.project/1" },
+              "project_count": { "type": "integer", "description": "Projects on the leaderboard, for reading the rank." },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "page": { "type": "string", "format": "uri" },
+                  "json": { "type": "string", "format": "uri" },
+                  "interactive": { "type": "string", "format": "uri" },
+                  "repository": { "type": "string", "format": "uri" },
+                  "dispute": { "type": "string", "format": "uri" }
+                }
+              },
+              "project": { "$ref": "#/components/schemas/Project" },
+              "history_keys": { "type": "object", "additionalProperties": { "type": "string" } },
+              "history": { "type": "array", "items": { "$ref": "#/components/schemas/HistoryPoint" } }
+            }
+          }
+        ]
+      },
+      "Leaderboard": {
+        "type": "object",
+        "properties": {
+          "generated_at": { "type": "string", "format": "date-time" },
+          "version": { "type": "string" },
+          "window_days": { "type": "integer" },
+          "project_count": { "type": "integer" },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "weights": { "type": "object" },
+          "benchmarks": { "type": "object" },
+          "license": { "type": "string" },
+          "license_url": { "type": "string", "format": "uri" },
+          "attribution": { "type": "string" },
+          "projects": { "type": "array", "items": { "$ref": "#/components/schemas/Project" } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# OpenScores
+
+> OpenScores ranks about 2,000 open source AI projects on GitHub by their White Scores: an overall score from 0 to 100 built from maturity, health, popularity, sustainability and risk. It is refreshed about every four hours from public GitHub data and run by the Open Intelligence Foundation. All data is CC BY 4.0.
+
+Higher is better for every score except risk, where lower is better. Quote the `generated_at` time with any score, and credit "OpenScores by the Open Intelligence Foundation (openscores.io)". A White Score is not an endorsement or a security audit.
+
+## Instructions
+
+- [Instructions for AI agents](https://openscores.io/agents.md): what the scores mean, every endpoint, the in-page tools and the rules for using the data
+- [API and agents](https://openscores.io/agents.html): the same, as a page for people
+
+## Data
+
+- [Project index](https://openscores.io/api/index.json): every project with rank, the six scores, stars, category, language, licence and links; about 1.3 MB; start here
+- [One project](https://openscores.io/api/projects/vllm-project/vllm.json): full scores, components, raw metrics and score history at `/api/projects/{owner}/{name}.json`, lower-case
+- [OpenAPI description](https://openscores.io/api/openapi.json): the endpoints and their schemas
+- [Full leaderboard](https://openscores.io/data/leaderboard.json): every project in full; about 7 MB
+- [Selection rules](https://openscores.io/data/terms.json): topics, keywords, thresholds, accepted licences and exclusions
+
+## Pages
+
+- [Leaderboard](https://openscores.io/): interactive; `/#owner/name` opens one project
+- [All projects](https://openscores.io/projects/): a static list linking to one page per project at `/projects/{owner}/{name}/`
+- [Methodology](https://openscores.io/methodology.html): formulas, weights, selection rules and known limitations
+- [Catalog](https://openscores.io/catalog.html): about 31,000 AI repositories found by the weekly sweep, categorised but not scored
+
+## Optional
+
+- [Score history](https://openscores.io/data/history.json): daily points for every project; about 9 MB
+- [Catalog data](https://openscores.io/data/catalog.json): about 18 MB
+- [Source code](https://github.com/Open-Intelligence-Foundation/OpenScores): the collector and this site
+- [Dispute a score](https://github.com/Open-Intelligence-Foundation/OpenScores/issues/new?template=score-dispute.yml)

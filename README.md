@@ -276,6 +276,36 @@ Anyone can dispute a score, category or listing through the repository's
 "Dispute a score" issue template; every project panel on the leaderboard links
 to it with the repository pre-filled.
 
+## Crawlers, agents and SEO
+
+The leaderboard page renders in the browser from one large JSON file, which
+search engines index poorly and agents should not have to download to answer
+a question about one project. So every run ends with `whitescore/sitegen.py`,
+which writes static output next to the hand-written pages:
+
+| Path | What it is |
+|---|---|
+| `/sitemap.xml` | Every page, including one per project (generated) |
+| `/projects/` and `/projects/{owner}/{name}/` | A plain list of all projects and one readable page per project, with canonical links, Open Graph tags and schema.org JSON-LD (generated) |
+| `/api/index.json` | Every project, compact: rank, the six scores, stars, category, links (generated) |
+| `/api/projects/{owner}/{name}.json` | One project in full, with its score history (generated) |
+| `/api/openapi.json` | OpenAPI 3.1 description of the JSON endpoints |
+| `/robots.txt` | Open to search engines and AI crawlers; names the sitemap |
+| `/agents.md`, `/llms.txt` | Instructions and a site index for AI agents |
+| `/agents.html` | The same for people: endpoints, in-page tools, rules for using the data |
+| `/agent-tools.js` | Loaded by every page: `window.OpenScores` (`search`, `project`, `categories`, `open`) and the same operations as WebMCP tools where the browser supports them |
+
+Generated paths are lower-case, because GitHub names are case-insensitive and
+static hosts are not. `python -m whitescore.sitegen` rebuilds the generated
+files from an existing `site/data/leaderboard.json`. The site's address comes
+from `SITE_URL` (default `https://openscores.io`); the hand-written pages,
+`robots.txt`, `llms.txt` and `agents.md` name it directly, so a fork served
+elsewhere must change those too (the table at the end of `AGENTS.md` lists
+them). The social card and icons are drawn by `scripts/make_brand_assets.py`.
+
+`AGENTS.md` at the repository root is for coding agents working on this
+code; `site/agents.md` is for agents reading the published data.
+
 ## Data files
 
 The published data files are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);

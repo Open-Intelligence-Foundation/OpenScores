@@ -68,6 +68,8 @@ button { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand .mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; }
 .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
+.brand .site-name { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.2px; color: var(--ink); }
+.brand .site-name a { color: inherit; }
 .brand p { margin: 0; color: var(--ink-2); font-size: 13px; }
 .nav { display: flex; align-items: center; gap: 14px; font-size: 14px; }
 .nav a { color: var(--ink-2); }
@@ -346,4 +348,38 @@ table.catalog thead th:not([data-sort]) { cursor: default; }
   table.catalog td:not(.proj):not(.rank) { flex: 0 0 auto; font-size: 12px; color: var(--ink-2); text-align: left; white-space: nowrap; }
   table.catalog td.stars::after { content: " stars"; color: var(--muted); }
   table.catalog td.forks::after { content: " forks"; color: var(--muted); }
+}
+
+/* ---- static pages: one per project, the project directory, API & agents ---- */
+.project-page { max-width: 860px; padding-bottom: 8px; }
+.project-page h1, .prose h1 { margin: 0; font-size: 26px; letter-spacing: -0.3px; }
+.prose h1 { margin: 18px 0 8px; }
+.project-page h1 small { color: var(--muted); font-weight: 400; font-size: 16px; }
+.project-page .desc { color: var(--ink-2); margin: 6px 0 10px; }
+.project-page .lede { color: var(--ink-2); margin: 10px 0 14px; }
+.project-page .topics { margin: 12px 0 6px; }
+.crumbs { color: var(--muted); font-size: 13px; margin: 14px 0 12px; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.btn { display: inline-block; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.btn:hover { background: var(--surface-2); text-decoration: none; }
+table.directory { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: auto; }
+table.directory th, table.directory td { padding: 7px 12px; border-bottom: 1px solid var(--grid); text-align: left; }
+table.directory td.num, table.directory th.num, table.directory td.rank { text-align: right; font-variant-numeric: tabular-nums; width: 1%; white-space: nowrap; }
+table.directory td a { overflow-wrap: anywhere; }
+.prose pre.code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; }
+.prose pre.code code { font-family: var(--mono); white-space: pre; }
+.prose td code { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  /* Only the leaderboard and the catalog turn into cards on a phone; ordinary
+     tables (prose, raw metrics, the project directory) stay tables. */
+  .prose table, table.metrics, table.directory { display: table; }
+  .prose thead, table.directory thead { display: table-header-group; }
+  .prose tbody, table.metrics tbody, table.directory tbody { display: table-row-group; }
+  .prose tbody tr, table.metrics tbody tr, table.directory tbody tr { display: table-row; padding: 0; border-bottom: 0; }
+  .prose tbody td, table.directory tbody td { display: table-cell; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+  table.metrics tbody td { display: table-cell; padding: 4px 6px; border-bottom: 1px solid var(--grid); }
+  table.metrics tbody tr:last-child td { border-bottom: none; }
+  .prose table { font-size: 13px; }
+  table.directory th:last-child, table.directory td:last-child { display: none; }
+  .project-page h1, .prose h1 { font-size: 22px; }
 }

@@ -3,9 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catalog · OpenScores</title>
-  <meta name="description" content="Every open source AI project found on GitHub by the OpenScores sweep, categorized.">
+  <title>Catalog of open source AI projects on GitHub · OpenScores</title>
+  <meta name="description" content="About 31,000 open source AI repositories found on GitHub by the weekly OpenScores sweep, categorised and searchable by stars, language, licence and activity.">
+  <link rel="canonical" href="https://openscores.io/catalog.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenScores">
+  <meta property="og:title" content="Catalog of open source AI projects on GitHub · OpenScores">
+  <meta property="og:description" content="About 31,000 open source AI repositories found on GitHub by the weekly OpenScores sweep, categorised and searchable by stars, language, licence and activity.">
+  <meta property="og:url" content="https://openscores.io/catalog.html">
+  <meta property="og:image" content="https://openscores.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenScores: White Scores for open source AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catalog of open source AI projects on GitHub · OpenScores">
+  <meta name="twitter:description" content="About 31,000 open source AI repositories found on GitHub by the weekly OpenScores sweep, categorised and searchable by stars, language, licence and activity.">
+  <meta name="twitter:image" content="https://openscores.io/og.png">
+  <meta name="theme-color" content="#2a78d6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" type="text/markdown" href="agents.md" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="api/index.json" title="Project index">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Catalog of open source AI projects on GitHub","url":"https://openscores.io/catalog.html","description":"About 31,000 open source AI repositories found on GitHub by the weekly OpenScores sweep, categorised and searchable by stars, language, licence and activity.","isPartOf":{"@type":"WebSite","name":"OpenScores","url":"https://openscores.io/"}}</script>
 </head>
 <body>
   <div class="wrap">
@@ -18,6 +40,7 @@
         <a href="./">Leaderboard</a>
         <a href="catalog.html" class="active">Catalog</a>
         <a href="methodology.html">Methodology</a>
+        <a href="agents.html">API &amp; agents</a>
         <a href="data/catalog.json" download>Data (JSON)</a>
         <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
       </nav>
@@ -71,5 +94,6 @@
     <p class="foot" id="foot"></p>
   </div>
   <script src="catalog.js"></script>
+  <script src="agent-tools.js" defer></script>
 </body>
 </html>

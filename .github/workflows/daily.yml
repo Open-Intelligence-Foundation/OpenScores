@@ -191,6 +191,16 @@ jobs:
           done
           ls -la site/data
 
+      # The collector has just written the sitemap, one page and one JSON file
+      # per project, and the project index (whitescore/sitegen.py). Fail the
+      # run rather than deploy a site whose robots.txt points at nothing.
+      - name: Check the pages for crawlers and agents
+        run: |
+          test -s site/sitemap.xml && test -s site/api/index.json && test -s site/projects/index.html
+          # agents commonly ask for the upper-case name; static hosts are case-sensitive
+          cp site/agents.md site/AGENTS.md
+          echo "$(grep -c '<url>' site/sitemap.xml) URLs in the sitemap"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

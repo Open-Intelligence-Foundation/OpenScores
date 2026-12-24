@@ -18,11 +18,13 @@ from .discover import (AI_WORDS, WEAK_AI_WORDS, discover, effective_license, lic
 from .github import GitHubClient, GitHubError
 from .incremental import apply_light, fetch_light, load_cache, plan_collection, prune_cache, save_cache
 from .scoring import interpret, score_all
+from .sitegen import build as build_site
 from .tokens import TokenPool, build_pool, save_preferences
 
 log = logging.getLogger("whitescore.pipeline")
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE_DIR = ROOT / "site"                      # project pages, the JSON API and the sitemap are written here
 DATA_DIR = ROOT / "site" / "data"
 LEADERBOARD_PATH = DATA_DIR / "leaderboard.json"
 HISTORY_PATH = DATA_DIR / "history.json"
@@ -427,6 +429,7 @@ def run(repos: Optional[List[str]] = None, max_repos: Optional[int] = None, dry_
         LEADERBOARD_PATH.write_text(json.dumps(leaderboard, separators=(",", ":")))
         (DATA_DIR / TERMS_FILE).write_text(json.dumps(selection_terms(), separators=(",", ":")))
         HISTORY_PATH.write_text(json.dumps(history, separators=(",", ":")))
+        build_site(leaderboard, history, SITE_DIR)
         save_cache(CACHE_PATH, prune_cache(cache, targets, now))
         save_preferences(TOKEN_PREFS_PATH, token_pool, keep=None if repos else targets)
         log.info("wrote %s (%d projects), %s and %s", LEADERBOARD_PATH, len(projects), HISTORY_PATH, CACHE_PATH)

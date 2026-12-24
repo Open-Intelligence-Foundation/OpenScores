@@ -9,3 +9,9 @@ __pycache__/
 site/data/*.json
 !site/data/history.json
 data/*.json
+
+# Built from the leaderboard at the end of every run (whitescore/sitegen.py).
+site/sitemap.xml
+site/projects/
+site/api/index.json
+site/api/projects/
